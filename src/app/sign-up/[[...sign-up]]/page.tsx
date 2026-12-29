@@ -41,7 +41,7 @@ export default function SignUpPage() {
             },
           }}
           signInUrl="/sign-in"
-          signUpFallbackRedirectUrl="/onboarding"
+          signInFallbackRedirectUrl="/onboarding"
           unsafeMetadata={{
             role: selectedType,
           }}
