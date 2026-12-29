@@ -41,7 +41,7 @@ export default function SignUpPage() {
             },
           }}
           signInUrl="/sign-in"
-          afterSignUpUrl="/onboarding"
+          signUpFallbackRedirectUrl="/onboarding"
           unsafeMetadata={{
             role: selectedType,
           }}
@@ -76,7 +76,6 @@ export default function SignUpPage() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Business Card */}
           <div
             onClick={() => setSelectedType('business')}
             className="group cursor-pointer transition-all duration-300 hover:scale-105"
@@ -85,15 +84,12 @@ export default function SignUpPage() {
               <div className="w-20 h-20 bg-gradient-to-br from-[#8B0000] to-[#DC143C] rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <Building2 className="w-10 h-10 text-white" />
               </div>
-              
               <h2 className="text-3xl font-bold font-montserrat text-[#2C1810] mb-4">
                 I'm a Business
               </h2>
-              
               <p className="text-gray-700 mb-6 leading-relaxed">
                 Launch your project and get matched with elite designer + developer teams curated by our AI
               </p>
-              
               <ul className="space-y-3 mb-8">
                 {[
                   'AI-powered team matching',
@@ -109,7 +105,6 @@ export default function SignUpPage() {
                   </li>
                 ))}
               </ul>
-              
               <div className="flex items-center justify-between text-[#8B0000] font-bold group-hover:text-[#DC143C] transition-colors">
                 <span>Get Started</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
@@ -117,7 +112,6 @@ export default function SignUpPage() {
             </div>
           </div>
 
-          {/* Freelancer Card */}
           <div
             onClick={() => setSelectedType('freelancer')}
             className="group cursor-pointer transition-all duration-300 hover:scale-105"
@@ -126,15 +120,12 @@ export default function SignUpPage() {
               <div className="w-20 h-20 bg-gradient-to-br from-[#8B0000] to-[#DC143C] rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <Users className="w-10 h-10 text-white" />
               </div>
-              
               <h2 className="text-3xl font-bold font-montserrat text-[#2C1810] mb-4">
                 I'm a Freelancer
               </h2>
-              
               <p className="text-gray-700 mb-6 leading-relaxed">
                 Join our exclusive network and get matched with high-quality projects that fit your expertise
               </p>
-              
               <ul className="space-y-3 mb-8">
                 {[
                   'Curated premium projects',
@@ -150,7 +141,6 @@ export default function SignUpPage() {
                   </li>
                 ))}
               </ul>
-              
               <div className="flex items-center justify-between text-[#8B0000] font-bold group-hover:text-[#DC143C] transition-colors">
                 <span>Join Network</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
