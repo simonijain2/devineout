@@ -32,7 +32,7 @@ export default function SignInPage() {
           },
         }}
         signUpUrl="/sign-up"
-        signInFallbackRedirectUrl="/onboarding"
+        signUpFallbackRedirectUrl="/onboarding"
       />
     </div>
   );
