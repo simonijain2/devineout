@@ -26,7 +26,7 @@ export default function SignInPage() {
             identityPreviewText: 'font-poppins',
             formFieldLabel: 'text-gray-700 font-semibold',
           },
-          layout: {
+          options: {
             socialButtonsPlacement: 'top',
             socialButtonsVariant: 'blockButton',
           },
