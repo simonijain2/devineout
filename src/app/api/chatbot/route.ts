@@ -154,7 +154,8 @@ export async function POST(req: Request) {
         }))
       ],
       temperature: 0.7,
-      max_tokens: 500,
+      max_completion_tokens: 500,
+      include_reasoning: false,
     });
 
     const aiResponse = completion.choices[0]?.message?.content || 'Sorry, I had trouble with that. Could you try again?';
