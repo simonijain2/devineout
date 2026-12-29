@@ -5,10 +5,6 @@ import dbConnect from '@/lib/mongodb';
 import Project from '@/models/Project';
 import User from '@/models/User';
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
-
 const SYSTEM_PROMPT = `You are a friendly, conversational project consultant for DevinOut - an Indian freelance platform.
 
 Have a natural conversation. Ask ONE simple question at a time. Be warm and helpful.
@@ -96,6 +92,17 @@ export async function POST(req: Request) {
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json({ error: 'Invalid messages format' }, { status: 400 });
     }
+
+    const groqApiKey = process.env.GROQ_API_KEY;
+    if (!groqApiKey) {
+      console.error('Chatbot unavailable: GROQ_API_KEY is not configured.');
+      return NextResponse.json(
+        { error: 'AI chatbot is not configured yet. Please add GROQ_API_KEY to your deployment environment.' },
+        { status: 503 }
+      );
+    }
+
+    const groq = new Groq({ apiKey: groqApiKey });
 
     await dbConnect();
 
@@ -210,14 +217,20 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error('Chatbot error:', error);
     
-    // Fallback if Groq fails
-    if (error.code === 'ENOTFOUND' || error.status === 401) {
+    if (error.status === 401) {
       return NextResponse.json(
-        { error: 'Groq API key not configured. Please add GROQ_API_KEY to .env.local' },
-        { status: 500 }
+        { error: 'Groq rejected the API key. Please check that GROQ_API_KEY is valid.' },
+        { status: 502 }
       );
     }
-    
+
+    if (error.status === 429) {
+      return NextResponse.json(
+        { error: 'The AI service is busy right now. Please wait a moment and try again.' },
+        { status: 429 }
+      );
+    }
+
     return NextResponse.json(
       { error: error.message || 'Failed to get response' },
       { status: 500 }
