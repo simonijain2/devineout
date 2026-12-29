@@ -154,7 +154,8 @@ export async function POST(req: Request) {
         }))
       ],
       temperature: 0.7,
-      max_completion_tokens: 500,
+      max_completion_tokens: 1200,
+      reasoning_effort: 'low',
       include_reasoning: false,
     });
 
