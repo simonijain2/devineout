@@ -122,9 +122,12 @@ export default function BusinessDashboard() {
 
     } catch (error: any) {
       console.error('Chat error:', error);
-      setMessages([...newMessages, { 
-        role: 'assistant', 
-        content: 'My apologies, I encountered an error. Please try again.' 
+      const errorMessage = error instanceof Error
+        ? error.message
+        : 'Unknown error while contacting the chatbot.';
+      setMessages([...newMessages, {
+        role: 'assistant',
+        content: `Chatbot error: ${errorMessage}`
       }]);
     } finally {
       setLoading(false);
